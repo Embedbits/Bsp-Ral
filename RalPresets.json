@@ -1,0 +1,872 @@
+{
+    "version": 6,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 25,
+        "patch": 0
+    },
+    "vendor": {
+        "embedbits.com/EmBi": {
+            "optionBytes": {
+                "0x443": {
+                    "device": "STM32C01x",
+                    "configs": [ ],
+                    "items": [
+                        {
+                            "name": "RDP",
+                            "category": "Read Out Protection",
+                            "description": "Read protection option byte. The read protection is used to protect the software code stored in Flash memory.",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 0,
+                            "width": 8,
+                            "values": [ { "value": "0xAA", "text": "Level 0, no protection" }, { "value": "0xBB", "text": "or any value other than 0xAA and 0xCC: Level 1, read protection" }, { "value": "0xCC", "text": "Level 2, chip protection" } ]
+                        },
+                        {
+                            "name": "BOR_EN",
+                            "category": "BOR Level",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 8,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Configurable brown out reset disabled, power-on reset defined by POR/PDR levels" }, { "value": "0x1", "text": "Configurable brown out reset enabled, values of BORR_LEV and BORF_LEV taken into account" } ]
+                        },
+                        {
+                            "name": "BORR_LEV",
+                            "category": "BOR Level",
+                            "description": "These bits contain the supply level threshold that activates/releases the reset. They can be written to program a new BOR level value into Flash memory",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 9,
+                            "width": 2,
+                            "values": [ { "value": "0x0", "text": "BOR falling level 1 with threshold around 2.1 V" }, { "value": "0x1", "text": "BOR falling level 2 with threshold around 2.3 V" }, { "value": "0x2", "text": "BOR falling level 3 with threshold around 2.6 V" }, { "value": "0x3", "text": "BOR falling level 4 with threshold around 2.9 V" } ]
+                        },
+                        {
+                            "name": "BORF_LEV",
+                            "category": "BOR Level",
+                            "description": "These bits contain the supply level threshold that activates/releases the reset. They can be written to program a new BOR level value into Flash memory",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 11,
+                            "width": 2,
+                            "values": [ { "value": "0x0", "text": "BOR rising level 1 with threshold around 2.0 V" }, { "value": "0x1", "text": "BOR rising level 2 with threshold around 2.2 V" }, { "value": "0x2", "text": "BOR rising level 3 with threshold around 2.5 V" }, { "value": "0x3", "text": "BOR rising level 4 with threshold around 2.8 V" } ]
+                        },
+                        {
+                            "name": "nRST_STOP",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 13,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Reset generated when entering Stop mode" }, { "value": "0x1", "text": "No reset generated when entering Stop mode" } ]
+                        },
+                        {
+                            "name": "nRST_STDBY",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 14,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Reset generated when entering Standby mode" }, { "value": "0x1", "text": "No reset generated when entering Standby mode" } ]
+                        },
+                        {
+                            "name": "nRST_SHDW",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 15,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Reset generated when entering the Shutdown mode" }, { "value": "0x1", "text": "No reset generated when entering the Shutdown mode" } ]
+                        },
+                        {
+                            "name": "IWDG_SW",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 16,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Hardware independant watchdog" }, { "value": "0x1", "text": "Software independant watchdog" } ]
+                        },
+                        {
+                            "name": "IWDG_STOP",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 17,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Freeze IWDG counter in stop mode" }, { "value": "0x1", "text": "IWDG counter active in stop mode" } ]
+                        },
+                        {
+                            "name": "IWDG_STDBY",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 18,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Freeze IWDG counter in standby mode" }, { "value": "0x1", "text": "IWDG counter active in standby mode" } ]
+                        },
+                        {
+                            "name": "WWDG_SW",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 19,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Hardware window watchdog" }, { "value": "0x1", "text": "Software window watchdog" } ]
+                        },
+                        {
+                            "name": "HSE_NOT_REMAPPED",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 21,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "HSE_NOT_REMAPPED enable" }, { "value": "0x1", "text": "HSE_NOT_REMAPPED disable" } ]
+                        },
+                        {
+                            "name": "RAM_PARITY_CHECK",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 22,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "RAM_PARITY_CHECK enable" }, { "value": "0x1", "text": "RAM_PARITY_CHECK disable" } ]
+                        },
+                        {
+                            "name": "SECURE_MUXING_EN",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 23,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "SECURE_MUXING_EN disable" }, { "value": "0x1", "text": "SECURE_MUXING_EN enable" } ]
+                        },
+                        {
+                            "name": "nBOOT_SEL",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 24,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "BOOT0 pin (legacy mode)" }, { "value": "0x1", "text": "nBOOT0 option bit" } ]
+                        },
+                        {
+                            "name": "nBOOT1",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 25,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Boot from Flash if BOOT0 = 1, otherwise Embedded SRAM1" }, { "value": "0x1", "text": "Boot from Flash if BOOT0 = 1, otherwise system memory" } ]
+                        },
+                        {
+                            "name": "nBOOT0",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 26,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "nBOOT0=0" }, { "value": "0x1", "text": "nBOOT0=1" } ]
+                        },
+                        {
+                            "name": "NRST_MODE",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 27,
+                            "width": 2,
+                            "values": [ { "value": "0x0", "text": "Reserved" }, { "value": "0x1", "text": "Reset Input only: a low level on the NRST pin generates system reset, internal RESET not propagated to the NSRT pin" }, { "value": "0x2", "text": "GPIO: standard GPIO pad functionality, only internal RESET possible" }, { "value": "0x3", "text": "Bidirectional reset: NRST pin configured in reset input/output mode (legacy mode)" } ]
+                        },
+                        {
+                            "name": "IRHEN",
+                            "category": "User Configuration",
+                            "description": "Internal reset holder enable bit",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 29,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Internal resets are propagated as simple pulse on NRST pin" }, { "value": "0x1", "text": "Internal resets drives NRST pin low until it is seen as low level" } ]
+                        },
+                        {
+                            "name": "PCROP1A_STRT",
+                            "category": "PCROP Protection",
+                            "description": "Start offset of first PCROP zone in bank 1",
+                            "read": "0x40022024",
+                            "program": "0x40022024",
+                            "offset": 0,
+                            "width": 6,
+                            "equation": { "multiplier": "0x200", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "PCROP1A_END",
+                            "category": "PCROP Protection",
+                            "description": "End offset of first PCROP zone in bank 1",
+                            "read": "0x40022028",
+                            "program": "0x40022028",
+                            "offset": 0,
+                            "width": 6,
+                            "equation": { "multiplier": "0x200", "offset": "0x8000200" }
+                        },
+                        {
+                            "name": "PCROP_RDP",
+                            "category": "PCROP Protection",
+                            "read": "0x40022028",
+                            "program": "0x40022028",
+                            "offset": 31,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "PCROP zone is kept when RDP is decreased; Partial Mass Erase done" }, { "value": "0x1", "text": "PCROP zone is erased when RDP is decreased Full Mass Erase done" } ]
+                        },
+                        {
+                            "name": "PCROP1B_STRT",
+                            "category": "PCROP Protection",
+                            "description": "Start offset of second PCROP zone in bank 1",
+                            "read": "0x40022034",
+                            "program": "0x40022034",
+                            "offset": 0,
+                            "width": 6,
+                            "equation": { "multiplier": "0x200", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "PCROP1B_END",
+                            "category": "PCROP Protection",
+                            "description": "End offset of second PCROP zone in bank 1",
+                            "read": "0x40022038",
+                            "program": "0x40022038",
+                            "offset": 0,
+                            "width": 6,
+                            "equation": { "multiplier": "0x200", "offset": "0x8000200" }
+                        },
+                        {
+                            "name": "WRP1A_STRT",
+                            "category": "Write Protection",
+                            "description": "TStart offset of WRP zone A of bank 1. WRP1A_STRT contains the first page of the first WRP zone to protect",
+                            "read": "0x4002202C",
+                            "program": "0x4002202C",
+                            "offset": 0,
+                            "width": 4,
+                            "equation": { "multiplier": "0x800", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "WRP1A_END",
+                            "category": "Write Protection",
+                            "description": "End offset of WRP zone A of bank 1. WRP1A_END contains the last page of the first WRP zone to protect.",
+                            "read": "0x4002202C",
+                            "program": "0x4002202C",
+                            "offset": 16,
+                            "width": 4,
+                            "equation": { "multiplier": "0x800", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "WRP1B_STRT",
+                            "category": "Write Protection",
+                            "description": "Start offset of WRP zone B of bank 1. WRP1B_START contains the first page of the second WRP zone to protect",
+                            "read": "0x40022030",
+                            "program": "0x40022030",
+                            "offset": 0,
+                            "width": 4,
+                            "equation": { "multiplier": "0x800", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "WRP1B_END",
+                            "category": "Write Protection",
+                            "description": "End offset of WRP zone B of bank 1. WRP1B_END contains the last page of the second WRP zone to protect",
+                            "read": "0x40022030",
+                            "program": "0x40022030",
+                            "offset": 16,
+                            "width": 4,
+                            "equation": { "multiplier": "0x800", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "SEC_SIZE",
+                            "category": "FLASH security",
+                            "description": "Securable memory area size",
+                            "read": "0x40022080",
+                            "program": "0x40022080",
+                            "offset": 0,
+                            "width": 5,
+                            "equation": { "multiplier": "0x800", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "BOOT_LOCK",
+                            "category": "FLASH security",
+                            "description": "Used to force boot from user area",
+                            "read": "0x40022080",
+                            "program": "0x40022080",
+                            "offset": 16,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Boot based on the pad/option bit configuration" }, { "value": "0x1", "text": "Boot forced from Main Flash memory" } ]
+                        }
+                    ]
+                },
+                "0x453": {
+                    "device": "STM32C03x",
+                    "configs": [ ],
+                    "items": [
+                        {
+                            "name": "RDP",
+                            "category": "Read Out Protection",
+                            "description": "Read protection option byte. The read protection is used to protect the software code stored in Flash memory.",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 0,
+                            "width": 8,
+                            "values": [ { "value": "0xAA", "text": "Level 0, no protection" }, { "value": "0xBB", "text": "or any value other than 0xAA and 0xCC: Level 1, read protection" }, { "value": "0xCC", "text": "Level 2, chip protection" } ]
+                        },
+                        {
+                            "name": "BOR_EN",
+                            "category": "BOR Level",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 8,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Configurable brown out reset disabled, power-on reset defined by POR/PDR levels" }, { "value": "0x1", "text": "Configurable brown out reset enabled, values of BORR_LEV and BORF_LEV taken into account" } ]
+                        },
+                        {
+                            "name": "BORR_LEV",
+                            "category": "BOR Level",
+                            "description": "These bits contain the supply level threshold that activates/releases the reset. They can be written to program a new BOR level value into Flash memory",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 9,
+                            "width": 2,
+                            "values": [ { "value": "0x0", "text": "BOR falling level 1 with threshold around 2.1 V" }, { "value": "0x1", "text": "BOR falling level 2 with threshold around 2.3 V" }, { "value": "0x2", "text": "BOR falling level 3 with threshold around 2.6 V" }, { "value": "0x3", "text": "BOR falling level 4 with threshold around 2.9 V" } ]
+                        },
+                        {
+                            "name": "BORF_LEV",
+                            "category": "BOR Level",
+                            "description": "These bits contain the supply level threshold that activates/releases the reset. They can be written to program a new BOR level value into Flash memory",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 11,
+                            "width": 2,
+                            "values": [ { "value": "0x0", "text": "BOR rising level 1 with threshold around 2.0 V" }, { "value": "0x1", "text": "BOR rising level 2 with threshold around 2.2 V" }, { "value": "0x2", "text": "BOR rising level 3 with threshold around 2.5 V" }, { "value": "0x3", "text": "BOR rising level 4 with threshold around 2.8 V" } ]
+                        },
+                        {
+                            "name": "nRST_STOP",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 13,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Reset generated when entering Stop mode" }, { "value": "0x1", "text": "No reset generated when entering Stop mode" } ]
+                        },
+                        {
+                            "name": "nRST_STDBY",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 14,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Reset generated when entering Standby mode" }, { "value": "0x1", "text": "No reset generated when entering Standby mode" } ]
+                        },
+                        {
+                            "name": "nRST_SHDW",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 15,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Reset generated when entering the Shutdown mode" }, { "value": "0x1", "text": "No reset generated when entering the Shutdown mode" } ]
+                        },
+                        {
+                            "name": "IWDG_SW",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 16,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Hardware independant watchdog" }, { "value": "0x1", "text": "Software independant watchdog" } ]
+                        },
+                        {
+                            "name": "IWDG_STOP",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 17,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Freeze IWDG counter in stop mode" }, { "value": "0x1", "text": "IWDG counter active in stop mode" } ]
+                        },
+                        {
+                            "name": "IWDG_STDBY",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 18,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Freeze IWDG counter in standby mode" }, { "value": "0x1", "text": "IWDG counter active in standby mode" } ]
+                        },
+                        {
+                            "name": "WWDG_SW",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 19,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Hardware window watchdog" }, { "value": "0x1", "text": "Software window watchdog" } ]
+                        },
+                        {
+                            "name": "HSE_NOT_REMAPPED",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 21,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "HSE_NOT_REMAPPED enable" }, { "value": "0x1", "text": "HSE_NOT_REMAPPED disable" } ]
+                        },
+                        {
+                            "name": "RAM_PARITY_CHECK",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 22,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "RAM_PARITY_CHECK enable" }, { "value": "0x1", "text": "RAM_PARITY_CHECK disable" } ]
+                        },
+                        {
+                            "name": "SECURE_MUXING_EN",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 23,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "SECURE_MUXING_EN disable" }, { "value": "0x1", "text": "SECURE_MUXING_EN enable" } ]
+                        },
+                        {
+                            "name": "nBOOT_SEL",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 24,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "BOOT0 pin (legacy mode)" }, { "value": "0x1", "text": "nBOOT0 option bit" } ]
+                        },
+                        {
+                            "name": "nBOOT1",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 25,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Boot from Flash if BOOT0 = 1, otherwise Embedded SRAM1" }, { "value": "0x1", "text": "Boot from Flash if BOOT0 = 1, otherwise system memory" } ]
+                        },
+                        {
+                            "name": "nBOOT0",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 26,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "nBOOT0=0" }, { "value": "0x1", "text": "nBOOT0=1" } ]
+                        },
+                        {
+                            "name": "NRST_MODE",
+                            "category": "User Configuration",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 27,
+                            "width": 2,
+                            "values": [ { "value": "0x0", "text": "Reserved" }, { "value": "0x1", "text": "Reset Input only: a low level on the NRST pin generates system reset, internal RESET not propagated to the NSRT pin" }, { "value": "0x2", "text": "GPIO: standard GPIO pad functionality, only internal RESET possible" }, { "value": "0x3", "text": "Bidirectional reset: NRST pin configured in reset input/output mode (legacy mode)" } ]
+                        },
+                        {
+                            "name": "IRHEN",
+                            "category": "User Configuration",
+                            "description": "Internal reset holder enable bit",
+                            "read": "0x40022020",
+                            "program": "0x40022020",
+                            "offset": 29,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Internal resets are propagated as simple pulse on NRST pin" }, { "value": "0x1", "text": "Internal resets drives NRST pin low until it is seen as low level" } ]
+                        },
+                        {
+                            "name": "PCROP1A_STRT",
+                            "category": "PCROP Protection",
+                            "description": "Start offset of first PCROP zone in bank 1",
+                            "read": "0x40022024",
+                            "program": "0x40022024",
+                            "offset": 0,
+                            "width": 6,
+                            "equation": { "multiplier": "0x200", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "PCROP1A_END",
+                            "category": "PCROP Protection",
+                            "description": "End offset of first PCROP zone in bank 1",
+                            "read": "0x40022028",
+                            "program": "0x40022028",
+                            "offset": 0,
+                            "width": 6,
+                            "equation": { "multiplier": "0x200", "offset": "0x8000200" }
+                        },
+                        {
+                            "name": "PCROP_RDP",
+                            "category": "PCROP Protection",
+                            "read": "0x40022028",
+                            "program": "0x40022028",
+                            "offset": 31,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "PCROP zone is kept when RDP is decreased; Partial Mass Erase done" }, { "value": "0x1", "text": "PCROP zone is erased when RDP is decreased Full Mass Erase done" } ]
+                        },
+                        {
+                            "name": "PCROP1B_STRT",
+                            "category": "PCROP Protection",
+                            "description": "Start offset of second PCROP zone in bank 1",
+                            "read": "0x40022034",
+                            "program": "0x40022034",
+                            "offset": 0,
+                            "width": 6,
+                            "equation": { "multiplier": "0x200", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "PCROP1B_END",
+                            "category": "PCROP Protection",
+                            "description": "End offset of second PCROP zone in bank 1",
+                            "read": "0x40022038",
+                            "program": "0x40022038",
+                            "offset": 0,
+                            "width": 6,
+                            "equation": { "multiplier": "0x200", "offset": "0x8000200" }
+                        },
+                        {
+                            "name": "WRP1A_STRT",
+                            "category": "Write Protection",
+                            "description": "TStart offset of WRP zone A of bank 1. WRP1A_STRT contains the first page of the first WRP zone to protect",
+                            "read": "0x4002202C",
+                            "program": "0x4002202C",
+                            "offset": 0,
+                            "width": 4,
+                            "equation": { "multiplier": "0x800", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "WRP1A_END",
+                            "category": "Write Protection",
+                            "description": "End offset of WRP zone A of bank 1. WRP1A_END contains the last page of the first WRP zone to protect.",
+                            "read": "0x4002202C",
+                            "program": "0x4002202C",
+                            "offset": 16,
+                            "width": 4,
+                            "equation": { "multiplier": "0x800", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "WRP1B_STRT",
+                            "category": "Write Protection",
+                            "description": "Start offset of WRP zone B of bank 1. WRP1B_START contains the first page of the second WRP zone to protect",
+                            "read": "0x40022030",
+                            "program": "0x40022030",
+                            "offset": 0,
+                            "width": 4,
+                            "equation": { "multiplier": "0x800", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "WRP1B_END",
+                            "category": "Write Protection",
+                            "description": "End offset of WRP zone B of bank 1. WRP1B_END contains the last page of the second WRP zone to protect",
+                            "read": "0x40022030",
+                            "program": "0x40022030",
+                            "offset": 16,
+                            "width": 4,
+                            "equation": { "multiplier": "0x800", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "SEC_SIZE",
+                            "category": "FLASH security",
+                            "description": "Securable memory area size",
+                            "read": "0x40022080",
+                            "program": "0x40022080",
+                            "offset": 0,
+                            "width": 5,
+                            "equation": { "multiplier": "0x800", "offset": "0x8000000" }
+                        },
+                        {
+                            "name": "BOOT_LOCK",
+                            "category": "FLASH security",
+                            "description": "Used to force boot from user area",
+                            "read": "0x40022080",
+                            "program": "0x40022080",
+                            "offset": 16,
+                            "width": 1,
+                            "values": [ { "value": "0x0", "text": "Boot based on the pad/option bit configuration" }, { "value": "0x1", "text": "Boot forced from Main Flash memory" } ]
+                        }
+                    ]
+                }
+            }
+        }
+    },
+    "configurePresets": [
+        {
+            "name": "STM32C011x4",
+            "hidden": true,
+            "displayName": "STM32C011x4",
+            "description": "STM32C011x4 (16 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C011x4"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C011F4",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x443",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 16
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C011x6",
+            "hidden": true,
+            "displayName": "STM32C011x6",
+            "description": "STM32C011x6 (32 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C011x6"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C011D6",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x443",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 32
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C031x4",
+            "hidden": true,
+            "displayName": "STM32C031x4",
+            "description": "STM32C031x4 (16 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C031x4"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C031C4",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x453",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 16
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C031x6",
+            "hidden": true,
+            "displayName": "STM32C031x6",
+            "description": "STM32C031x6 (32 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C031x6"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C031C6",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x453",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 32
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C051x6",
+            "hidden": true,
+            "displayName": "STM32C051x6",
+            "description": "STM32C051x6 (32 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C051x6"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C051C6",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x44C",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 32
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C051x8",
+            "hidden": true,
+            "displayName": "STM32C051x8",
+            "description": "STM32C051x8 (64 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C051x8"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C051C8",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x44C",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 64
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C071x8",
+            "hidden": true,
+            "displayName": "STM32C071x8",
+            "description": "STM32C071x8 (64 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C071x8"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C071C8",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x493",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 64
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C071xB",
+            "hidden": true,
+            "displayName": "STM32C071xB",
+            "description": "STM32C071xB (128 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C071xB"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C071CB",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x493",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 128
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C091xB",
+            "hidden": true,
+            "displayName": "STM32C091xB",
+            "description": "STM32C091xB (128 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C091xB"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C091CB",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x44D",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 128
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C091xC",
+            "hidden": true,
+            "displayName": "STM32C091xC",
+            "description": "STM32C091xC (256 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C091xC"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C091CC",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x44D",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 256
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C092xB",
+            "hidden": true,
+            "displayName": "STM32C092xB",
+            "description": "STM32C092xB (128 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C092xB"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C092CB",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x44D",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 128
+                    }
+                }
+            }
+        },
+        {
+            "name": "STM32C092xC",
+            "hidden": true,
+            "displayName": "STM32C092xC",
+            "description": "STM32C092xC (256 KB Flash)",
+            "cacheVariables": {
+                "TARGET_MCU": "STM32C092xC"
+            },
+            "vendor": {
+                "embedbits.com/EmBi": {
+                    "target": "mcu",
+                    "identification": {
+                        "device": "STM32C092CC",
+                        "core": "Cortex-M0+",
+                        "idAddress": "0x40015800",
+                        "idMask": "0x00000FFF",
+                        "idValue": "0x44D",
+                        "flashSizeAddress": "0x1FFF75A0",
+                        "flashSizeKB": 256
+                    }
+                }
+            }
+        }
+    ]
+}
