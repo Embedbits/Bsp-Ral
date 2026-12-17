@@ -362,6 +362,9 @@ set(Ral_PublicHeaders
     ${CMAKE_CURRENT_SOURCE_DIR}/RAL_ST/Port/Stm32_wwdg.h
 )
 
+# Third-party code (ST drivers, CMSIS) - not checked by the coding style check of EmBi_Platform (clang-tidy)
+set(CMAKE_C_CLANG_TIDY "")
+
 #==============================================================================#
 #======================= Library HAL_LL_Lib generation ========================#
 #==============================================================================#
