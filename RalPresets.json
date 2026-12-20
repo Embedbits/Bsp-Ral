@@ -1431,7 +1431,7 @@
             "name": "STM32H7A3xG",
             "hidden": true,
             "displayName": "STM32H7A3xG",
-            "description": "STM32H7A3xG (512 KB Flash)",
+            "description": "STM32H7A3xG (1 MB Flash)",
             "cacheVariables": {
                 "TARGET_MCU": "STM32H7A3xG"
             },
@@ -1445,8 +1445,7 @@
                         "idMask": "0x00000FFF",
                         "idValue": "0x480",
                         "flashSizeAddress": "0x08FFF80C",
-                        "flashSizeKB": 512,
-                        "optionByteConfigs": [ "0x0", "0x1" ]
+                        "flashSizeKB": 1024
                     }
                 }
             }
