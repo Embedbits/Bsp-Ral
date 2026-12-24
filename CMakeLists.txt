@@ -65,6 +65,9 @@ set(Ral_PublicHeaders
 
 )
 
+# Third-party code (ST drivers, CMSIS) - not checked by the coding style check of EmBi_Platform (clang-tidy)
+set(CMAKE_C_CLANG_TIDY "")
+
 #==============================================================================#
 #======================= Library HAL_LL_Lib generation ========================#
 #==============================================================================#
